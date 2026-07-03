@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 
 import authRoutes from './routes/auth.route.js';
 import userRoutes from './routes/user.route.js';
+import taskRoutes from './routes/task.route.js';
 
 dotenv.config();
 
@@ -17,7 +18,7 @@ mongoose.connect(process.env.MONGO_URI).then(() => {
 
 const app = express();
 
-//middileware to handle cors
+//middleware to handle cors
 app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:5173', // Allow requests from the frontend URL  
   methods: ['GET', 'POST', 'PUT', 'DELETE'], // Allow specific HTTP methods
@@ -35,6 +36,7 @@ app.listen(3000, () => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
 
 
 app.use((err, req, res, next) => {
